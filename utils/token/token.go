@@ -3,7 +3,7 @@ package token
 import (
 	"time"
 
-	"github.com/SemenShakhray/doccash/internal/config"
+	"github.com/SemenShakhray/doc-cache/internal/config"
 
 	"github.com/golang-jwt/jwt/v5"
 )

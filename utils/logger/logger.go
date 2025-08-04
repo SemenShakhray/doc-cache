@@ -4,7 +4,7 @@ import (
 	"log/slog"
 	"os"
 
-	"github.com/SemenShakhray/doccash/utils/logger/slogpretty"
+	"github.com/SemenShakhray/doc-cache/utils/logger/slogpretty"
 )
 
 func SetupLogger() *slog.Logger {

@@ -4,18 +4,25 @@ import (
 	"log/slog"
 	"regexp"
 
-	"github.com/SemenShakhray/doccash/internal/models"
-	"github.com/SemenShakhray/doccash/utils/logger/sl"
+	"github.com/SemenShakhray/doc-cache/internal/models"
+	"github.com/SemenShakhray/doc-cache/utils/logger/sl"
 	"github.com/gin-gonic/gin"
 )
 
 func (h *Handler) RegisterUser(c *gin.Context) {
-	var req models.AuthRequest
+	var req models.RegisterRequest
 
 	if err := c.ShouldBindJSON(&req); err != nil {
 		h.log.Error("invalid request", sl.Err(err))
 
 		c.JSON(400, models.APIResponse{Error: &models.APIError{Code: 400, Text: "invalid request"}})
+		return
+	}
+
+	if req.Token != h.cfg.Auth.AdminToken {
+		h.log.Warn("invalid token", slog.String("token", req.Token))
+
+		c.JSON(400, models.APIResponse{Error: &models.APIError{Code: 400, Text: "invalid admin token"}})
 		return
 	}
 
@@ -38,8 +45,9 @@ func (h *Handler) RegisterUser(c *gin.Context) {
 		c.JSON(500, models.APIResponse{Error: &models.APIError{Code: 500, Text: err.Error()}})
 		return
 	}
-
 	c.JSON(200, models.APIResponse{Response: map[string]interface{}{"login": req.Login}})
+
+	h.log.Info("register success", slog.String("login", req.Login))
 }
 
 func (h *Handler) LoginUser(c *gin.Context) {
@@ -57,8 +65,9 @@ func (h *Handler) LoginUser(c *gin.Context) {
 		c.JSON(500, models.APIResponse{Error: &models.APIError{Code: 500, Text: err.Error()}})
 		return
 	}
-
 	c.JSON(200, models.APIResponse{Response: map[string]interface{}{"token": token}})
+
+	h.log.Info("login success", slog.String("token", token))
 }
 
 func (h *Handler) LogoutUser(c *gin.Context) {
@@ -72,9 +81,9 @@ func (h *Handler) LogoutUser(c *gin.Context) {
 		c.JSON(500, models.APIResponse{Error: &models.APIError{Code: 500, Text: err.Error()}})
 		return
 	}
-	h.log.Info("logout success", slog.String("token", token))
-
 	c.JSON(200, models.APIResponse{Response: map[string]interface{}{token: true}})
+
+	h.log.Info("logout success", slog.String("token", token))
 }
 
 func validateLogin(login string) bool {

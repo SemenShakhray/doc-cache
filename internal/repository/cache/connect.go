@@ -6,7 +6,7 @@ import (
 	"net"
 	"strconv"
 
-	"github.com/SemenShakhray/doccash/internal/config"
+	"github.com/SemenShakhray/doc-cache/internal/config"
 	"github.com/redis/go-redis/v9"
 )
 

@@ -5,11 +5,10 @@ import (
 	"fmt"
 	"log/slog"
 
+	"github.com/SemenShakhray/doc-cache/internal/config"
+	"github.com/SemenShakhray/doc-cache/internal/service"
+	"github.com/SemenShakhray/doc-cache/utils/logger/sl"
 	_ "github.com/lib/pq"
-
-	"github.com/SemenShakhray/doccash/internal/config"
-	"github.com/SemenShakhray/doccash/internal/service"
-	"github.com/SemenShakhray/doccash/utils/logger/sl"
 )
 
 type Repository struct {

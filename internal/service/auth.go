@@ -4,13 +4,20 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/SemenShakhray/doccash/internal/models"
-	"github.com/SemenShakhray/doccash/utils/logger/sl"
-	"github.com/SemenShakhray/doccash/utils/token"
+	"github.com/SemenShakhray/doc-cache/internal/models"
+	"github.com/SemenShakhray/doc-cache/utils/logger/sl"
+	"github.com/SemenShakhray/doc-cache/utils/token"
 	"golang.org/x/crypto/bcrypt"
 )
 
-func (s *Service) RegisterUser(ctx context.Context, req models.AuthRequest) error {
+func (s *Service) RegisterUser(ctx context.Context, req models.RegisterRequest) error {
+	err := s.cache.InvalidateLoginDocsCache(ctx, req.Login)
+	if err != nil {
+		s.log.Error("failed to invalidate login docs cache", sl.Err(err))
+
+		return fmt.Errorf("failed to invalidate login docs cache: %w", err)
+	}
+
 	passHash, err := bcrypt.GenerateFromPassword([]byte(req.Password), bcrypt.DefaultCost)
 	if err != nil {
 		s.log.Error("failed to generate password hash", sl.Err(err))

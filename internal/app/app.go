@@ -11,21 +11,20 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/SemenShakhray/doccash/internal/cache"
-	"github.com/SemenShakhray/doccash/internal/config"
-	"github.com/SemenShakhray/doccash/internal/delivery/handlers"
-	"github.com/SemenShakhray/doccash/internal/delivery/router"
-	"github.com/SemenShakhray/doccash/internal/repository/postgres"
-	"github.com/SemenShakhray/doccash/internal/service"
-	"github.com/SemenShakhray/doccash/utils/logger"
-	"github.com/SemenShakhray/doccash/utils/logger/sl"
+	"github.com/SemenShakhray/doc-cache/internal/config"
+	"github.com/SemenShakhray/doc-cache/internal/delivery/handlers"
+	"github.com/SemenShakhray/doc-cache/internal/delivery/router"
+	"github.com/SemenShakhray/doc-cache/internal/repository/cache"
+	"github.com/SemenShakhray/doc-cache/internal/repository/postgres"
+	"github.com/SemenShakhray/doc-cache/internal/service"
+	"github.com/SemenShakhray/doc-cache/utils/logger"
+	"github.com/SemenShakhray/doc-cache/utils/logger/sl"
 )
 
 func RunServer() {
 	cfg := config.MustLoad()
 
 	log := logger.SetupLogger()
-	log.Info("load config", slog.Any("config", cfg))
 
 	repo, err := postgres.NewRepository(cfg, log)
 	if err != nil {

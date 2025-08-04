@@ -12,6 +12,8 @@ import (
 
 type Config struct {
 	MigrationDir string `env:"MIGRATION_DIR" env-default:"./migrations"`
+	UploadDir    string `env:"UPLOAD_DIR"    env-default:"./uploads"`
+	DownloadDir  string `env:"DOWNLOAD_DIR"  env-default:"./downloads"`
 
 	DB struct {
 		Host     string `env:"DB_HOST"     env-default:"postgres"`
@@ -35,10 +37,9 @@ type Config struct {
 	}
 
 	Cache struct {
-		RedisHost  string `env:"REDIS_HOST"         env-default:"redis"`
-		RedisPort  int    `env:"REDIS_PORT"         env-default:"6379"`
-		TTLSeconds int    `env:"CACHE_TTL_SECONDS"  env-default:"300"`
-		MaxItems   int    `env:"CACHE_MAX_ITEMS"    env-default:"1000"`
+		RedisHost string        `env:"REDIS_HOST"         env-default:"redis"`
+		RedisPort int           `env:"REDIS_PORT"         env-default:"6379"`
+		TTL       time.Duration `env:"CACHE_TTL"          env-default:"300s"`
 	}
 }
 

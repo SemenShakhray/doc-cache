@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"log/slog"
 
-	"github.com/SemenShakhray/doccash/utils/logger/sl"
+	"github.com/SemenShakhray/doc-cache/utils/logger/sl"
 	"github.com/google/uuid"
 )
 
